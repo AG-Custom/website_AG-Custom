@@ -1,0 +1,35 @@
+@use "mixins" as *;
+
+.head {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: clamp(var(--space-8), 5vw, 72px);
+
+  @include up(lg) {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    column-gap: 56px;
+    align-items: end;
+  }
+}
+
+.title,
+.page {
+  line-height: 1.02;
+  letter-spacing: var(--tracking-tight);
+}
+
+.title {
+  font-size: var(--text-h2);
+}
+
+.page {
+  font-size: var(--text-h1);
+}
+
+.aside {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  max-width: 42ch;
+  color: var(--color-text-muted);
+}

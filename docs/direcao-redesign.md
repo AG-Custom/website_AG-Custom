@@ -1,5 +1,7 @@
 # Direção do redesign — AG Custom
 
+> **Atualização de dezembro de 2026:** a direção **visual** deste documento (fundo escuro, mono nos títulos, numeração) foi trocada no site por uma direção **clara e editorial**, com foco em sistemas sob medida. Ver o começo do [design-system.md](design-system.md). Posicionamento e estratégia comercial continuam valendo.
+
 _Complementa e **substitui a seção 6** do [estudo de caso](estudo-de-caso-redesign.md). Escrito em 16/11/2026 a partir do feedback do dono do projeto._
 
 > **AG Custom — Digital, com personalidade.**

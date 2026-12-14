@@ -1,0 +1,782 @@
+@use "mixins" as *;
+
+// Palco: cada demo tem o fundo da marca que a inspirou.
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  margin-inline: var(--stage-gap);
+  padding: clamp(var(--space-4), 2.4vw, 36px);
+  border-radius: var(--radius-xl);
+  background: #1c110a;
+  transition: background-color 600ms;
+
+  // altura para as telas mais cheias: trocar de tela não empurra a página
+  @include up(lg) {
+    min-height: 740px;
+  }
+
+  &[data-demo="financeiro"] {
+    background: #143321;
+  }
+
+  &[data-demo="agenda"] {
+    background: #0b9a6c;
+  }
+}
+
+.photo {
+  z-index: -1;
+  object-fit: cover;
+  object-position: 70% 50%;
+  transition: opacity 600ms;
+
+  .stage:not([data-demo="pedidos"]) & {
+    opacity: 0;
+  }
+}
+
+// ---------- Abas ----------
+.tabs {
+  display: flex;
+  padding: 5px;
+  @include glass(strong, $radius: var(--radius-full));
+
+  @include up(sm) {
+    align-self: center;
+  }
+
+  button {
+    flex: 1;
+    min-height: 44px;
+    padding-inline: var(--space-2);
+    border-radius: var(--radius-full);
+    font-weight: 500;
+    white-space: nowrap;
+
+    @include up(sm) {
+      padding-inline: 20px;
+    }
+  }
+
+  // a barra da logo, que viaja de uma aba para a outra
+  i {
+    position: absolute;
+    bottom: 9px;
+    height: 4px;
+    background: var(--color-accent);
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 100%, 0 100%);
+
+    @include motion {
+      transition:
+        left 550ms cubic-bezier(0.65, 0, 0.25, 1),
+        width 550ms cubic-bezier(0.65, 0, 0.25, 1);
+    }
+  }
+}
+
+.panel {
+  flex: 1;
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+
+  &[hidden] {
+    display: none;
+  }
+
+  @include up(md) {
+    grid-template-columns: minmax(0, 420px) minmax(0, 640px);
+    justify-content: center;
+    align-items: stretch;
+  }
+}
+
+// sobre a foto, os cartões se afastam para deixar a comida aparecer
+@include up(lg) {
+  .stage[data-demo="pedidos"] .panel {
+    grid-template-columns: minmax(0, 400px) minmax(0, 580px);
+    justify-content: space-between;
+    align-items: start;
+  }
+
+  // altura fixa: trocar de tela não faz os cartões pularem
+  .card {
+    min-height: 540px;
+  }
+
+  .stage[data-demo="pedidos"] .card {
+    min-height: 0;
+  }
+
+  .panel {
+    padding-top: var(--space-4);
+  }
+}
+
+.card {
+  padding: 18px;
+  @include glass(base, $radius: 24px);
+
+  @include up(lg) {
+    padding: var(--space-6);
+  }
+
+  h2 {
+    font-size: 1.375rem;
+    letter-spacing: -0.02em;
+  }
+
+  small {
+    display: block;
+    font-size: 0.875rem;
+    color: #43464c;
+  }
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  min-height: 40px;
+  margin-bottom: var(--space-3);
+
+  .segments {
+    margin: 0;
+  }
+}
+
+.label {
+  margin-top: var(--space-4);
+  font-weight: 500;
+}
+
+.tagline {
+  flex: none;
+}
+
+// ---------- Opções exclusivas ----------
+.segments {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--space-2);
+  padding: 3px;
+  border-radius: 14px;
+  background: rgb(17 18 20 / 0.08);
+
+  button {
+    flex: 1;
+    min-height: 40px;
+    padding-inline: var(--space-3);
+    border-radius: 11px;
+    font-size: 0.9375rem;
+    white-space: nowrap;
+
+    @include down(sm) {
+      min-height: 44px;
+      padding-inline: 6px;
+    }
+
+    @include hover {
+      background: rgb(255 255 255 / 0.5);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--white);
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+      font-weight: 500;
+    }
+  }
+
+  b {
+    margin-left: 6px;
+    color: #43464c;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.list {
+  margin-top: var(--space-2);
+}
+
+.two {
+  @include up(sm) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--space-6);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: 10px;
+  border-top: 1px solid rgb(17 18 20 / 0.12);
+
+  > span:not(.done) {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+  }
+
+  b {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  img {
+    width: 64px;
+    height: 52px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+}
+
+// linha com valor: no celular o valor desce para baixo da descrição
+.money {
+  @include down(sm) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 var(--space-3);
+
+    > b {
+      grid-area: 2 / 1;
+    }
+
+    > :last-child:not(b) {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+  }
+}
+
+.off {
+  img {
+    filter: grayscale(1);
+    opacity: 0.6;
+  }
+}
+
+// pedido com detalhes: o fio fica no item, não na linha
+.item {
+  border-top: 1px solid rgb(17 18 20 / 0.12);
+
+  .row {
+    border-top: 0;
+  }
+}
+
+.open {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  line-height: 1.25;
+  text-align: left;
+
+  @include hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.detail {
+  padding-bottom: var(--space-3);
+  color: #2c2e33;
+  font-size: 0.9375rem;
+}
+
+.empty {
+  padding-block: var(--space-4);
+  border-top: 1px solid rgb(17 18 20 / 0.12);
+  color: #43464c;
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+
+  button {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    font-size: 1.375rem;
+    line-height: 1;
+
+    @include hover {
+      background: var(--white);
+    }
+  }
+
+  b {
+    width: 18px;
+    text-align: center;
+  }
+}
+
+.main {
+  width: 100%;
+  min-height: 48px;
+  margin-top: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--color-text);
+  color: var(--white);
+  font-weight: 500;
+  transition: background-color var(--duration-base);
+
+  @include hover {
+    background: var(--color-accent);
+  }
+
+  &:disabled {
+    background: rgb(17 18 20 / 0.5);
+    cursor: default;
+  }
+}
+
+.act {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border-radius: var(--radius-full);
+  background: var(--white);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+  font-weight: 500;
+  white-space: nowrap;
+
+  @include up(sm) {
+    padding-inline: var(--space-4);
+  }
+
+  @include hover {
+    background: var(--color-text);
+    color: var(--white);
+  }
+}
+
+.undo {
+  min-height: 44px;
+  color: #0f4f2c;
+  font-weight: 500;
+
+  @include hover {
+    text-decoration: line-through;
+  }
+}
+
+.cancel {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 1.375rem;
+  line-height: 1;
+
+  @include hover {
+    background: var(--white);
+  }
+}
+
+.link {
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+// depois do botão principal, centraliza
+.main + .link {
+  display: block;
+  margin-inline: auto;
+}
+
+.done {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #0f4f2c;
+  font-weight: 500;
+}
+
+.new {
+  @include motion {
+    animation: arrive 600ms cubic-bezier(0.65, 0, 0.25, 1);
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 14px 0 var(--space-2);
+
+  i {
+    height: 6px;
+    border-radius: 2px;
+    background: rgb(17 18 20 / 0.15);
+    transition: background-color 400ms;
+  }
+
+  .on {
+    background: var(--color-accent);
+  }
+}
+
+.phase {
+  margin-bottom: var(--space-2);
+  font-size: 1.875rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.big {
+  margin-block: var(--space-3) var(--space-2);
+  font-size: clamp(2.25rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+// ---------- Números e barras ----------
+.stats {
+  display: grid;
+  grid-template-columns: 1.3fr 0.8fr 1.1fr;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+
+  dt {
+    color: #43464c;
+    font-size: 0.875rem;
+  }
+
+  dd {
+    font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.bars {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px var(--space-3);
+  }
+
+  b {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  i {
+    grid-column: 1 / -1;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--color-text);
+    transform-origin: left;
+
+    @include motion {
+      transition: transform 500ms cubic-bezier(0.65, 0, 0.25, 1);
+    }
+  }
+}
+
+// ---------- Sacola e avisos ----------
+.sauces {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: var(--space-2);
+
+  button {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 2px;
+    padding: 6px 4px 8px;
+    border-radius: 14px;
+    font-size: 0.875rem;
+    line-height: 1.2;
+
+    @include hover {
+      background: rgb(255 255 255 / 0.5);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--white);
+      box-shadow: 0 1px 4px rgb(0 0 0 / 0.12);
+      font-weight: 500;
+    }
+  }
+}
+
+.bill {
+  margin-top: var(--space-3);
+
+  div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-block: 5px;
+  }
+
+  dd {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .sum {
+    margin-top: 6px;
+    padding-top: 10px;
+    border-top: 1px solid rgb(17 18 20 / 0.12);
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--color-accent);
+  }
+}
+
+.chat {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-block: var(--space-2) var(--space-1);
+
+  li {
+    padding: 7px 12px;
+    border-radius: 4px 14px 14px;
+    background: var(--white);
+    font-size: 0.9375rem;
+
+    @include motion {
+      animation: arrive 400ms cubic-bezier(0.65, 0, 0.25, 1);
+    }
+  }
+}
+
+.switch {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 44px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    translate: 0 -50%;
+    border-radius: 99px;
+  }
+
+  &::before {
+    inset-inline: 2px;
+    height: 28px;
+    background: rgb(17 18 20 / 0.35);
+    transition: background-color var(--duration-base);
+  }
+
+  &::after {
+    left: 5px;
+    width: 22px;
+    height: 22px;
+    background: var(--white);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  &[aria-checked="true"] {
+    &::before {
+      background: var(--color-accent);
+    }
+
+    &::after {
+      transform: translateX(20px);
+    }
+  }
+}
+
+// ---------- Formulários ----------
+.card input:not([type="checkbox"]),
+.card select,
+.fields p {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding-inline: var(--space-3);
+  border: 1px solid rgb(17 18 20 / 0.35);
+  border-radius: 12px;
+  background: var(--white);
+  font-size: 1rem;
+}
+
+.card input::placeholder {
+  color: #5c5f66;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+
+  > * {
+    display: grid;
+    gap: 4px;
+    font-size: 0.875rem;
+  }
+
+  p {
+    display: flex;
+    align-items: center;
+    border-color: transparent;
+    background: transparent;
+    padding-inline: 0;
+  }
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+
+  .label {
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+
+  input {
+    flex: 1 1 130px;
+  }
+
+  select {
+    flex: 1 1 120px;
+    width: auto;
+  }
+
+  input[type="number"] {
+    flex: 1 1 90px;
+  }
+
+  .main {
+    flex: 1 1 110px;
+    width: auto;
+    margin: 0;
+  }
+
+  .act:disabled {
+    color: #5c5f66;
+    cursor: default;
+
+    @include hover {
+      background: var(--white);
+      color: #5c5f66;
+    }
+  }
+}
+
+.history {
+  margin-top: var(--space-4);
+
+  li {
+    position: relative;
+    padding: 0 0 var(--space-3) var(--space-4);
+    border-left: 2px solid rgb(17 18 20 / 0.15);
+    line-height: 1.35;
+  }
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: var(--space-3);
+
+  button {
+    min-height: 46px;
+    border-radius: 12px;
+    background: var(--white);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+
+    @include hover {
+      box-shadow: inset 0 0 0 2px var(--color-text);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--color-text);
+      color: var(--white);
+    }
+
+    &:disabled {
+      background: transparent;
+      box-shadow: none;
+      color: #43584e;
+      font-weight: 400;
+      text-decoration: line-through;
+      cursor: default;
+    }
+  }
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-6);
+  padding: 10px var(--gutter) 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+
+  p {
+    display: flex;
+    align-items: center;
+    gap: 0.5ch;
+    min-height: 44px;
+  }
+
+  button {
+    min-height: 44px;
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+
+    @include hover {
+      color: var(--color-accent);
+    }
+  }
+}

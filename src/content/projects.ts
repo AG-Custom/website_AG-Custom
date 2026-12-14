@@ -1,6 +1,7 @@
 // Portfólio. Para adicionar um projeto: inclua um item aqui e as imagens em
 // public/projects/<slug>/desktop.webp (2400px) e mobile.webp (780px).
-// As imagens atuais são capturas provisórias dos sites em produção.
+// As imagens dos projetos mais antigos são capturas provisórias dos sites em produção.
+// Ceci's e TopCar: telas reais dos sistemas, rodando com dados fictícios (demoData).
 
 export type ProjectKind = "Sistema web" | "Plataforma SaaS" | "Site institucional";
 
@@ -14,16 +15,110 @@ export type Project = {
   features: string[];
   stack: string[];
   year: number;
-  url: string;
+  /** Endereço público. Sem ele, a página do projeto não mostra o botão de visita. */
+  url?: string;
   images: {
     desktop: string;
     mobile: string;
     alt: string;
+    /**
+     * Foto da marca para o bloco grande da vitrine (layout "cover"), com o assunto à direita.
+     * `raised`: no celular a foto sobe, para o cartão de texto não cobrir o assunto.
+     */
+    cover?: { src: string; alt: string; raised?: boolean };
+    /** Telas extras da página do projeto (2400×1500). */
+    gallery?: { src: string; alt: string; caption: string }[];
   };
-  featured: boolean;
+  /** Cores da marca do cliente no bloco da vitrine e na capa do projeto. */
+  surface: { bg: string; ink: string };
+  /** Como aparece na home: bloco grande, cartão ou linha da lista. */
+  layout: "cover" | "tile" | "row";
+  /** As telas mostram dados fictícios (avisa na página do projeto). */
+  demoData?: boolean;
+  /** Fora do carrossel da landing page de oferta. */
+  hideInOffer?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "cecis-chicken",
+    name: "Ceci's Chicken",
+    category: "Sistema de pedidos",
+    kind: "Sistema web",
+    tagline: "Do cardápio à entrega, o pedido inteiro passa pelo sistema da loja.",
+    summary:
+      "Cardápio online e painel da loja para uma casa de frango frito em Fundão, ES. O cliente monta o pedido no celular, e a equipe acompanha cada etapa no painel.",
+    features: [
+      "Cardápio com produtos em 3D",
+      "Checkout com taxa de entrega e CEPs atendidos",
+      "Programa de fidelidade com troca de pontos",
+      "Confirmação do cliente e aviso de entrega pelo WhatsApp",
+      "Painel com pedidos, produtos, molhos e horários da loja",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Three.js", ".NET 10", "SQL Server"],
+    year: 2026,
+    url: "https://cecis-frontend.vercel.app/",
+    images: {
+      desktop: "/projects/cecis-chicken/desktop.webp",
+      mobile: "/projects/cecis-chicken/mobile.webp",
+      alt: "Cardápio online da Ceci's Chicken, com busca, categorias e destaques da casa",
+      cover: {
+        src: "/projects/cecis-chicken/capa-bandeja.webp",
+        alt: "Hambúrguer de frango da Ceci's com as camadas separadas no ar, sobre uma bandeja com batata e molhos",
+        raised: true,
+      },
+      gallery: [
+        {
+          src: "/projects/cecis-chicken/painel.webp",
+          alt: "Painel da loja com a lista de pedidos, forma de pagamento, total e status",
+          caption: "No painel, a equipe vê o pedido chegar e muda o status até a entrega.",
+        },
+      ],
+    },
+    surface: { bg: "#d9bf9c", ink: "#2b1a10" },
+    layout: "cover",
+    demoData: true,
+    hideInOffer: true,
+  },
+  {
+    slug: "topcar",
+    name: "TopCar",
+    category: "Catálogo e gestão de estoque",
+    kind: "Sistema web",
+    tagline: "O estoque da loja aberto para o cliente e organizado para a equipe.",
+    summary:
+      "Site e sistema de uma loja de automóveis. O cliente filtra o estoque e chama no WhatsApp; a equipe cadastra veículos, fotos e preços e registra as saídas.",
+    features: [
+      "Estoque público com filtros de marca, modelo, ano e preço",
+      "Página de cada veículo com contato pelo WhatsApp",
+      "Cadastro de veículos com fotos, preços e características",
+      "Saída de veículos do estoque em lote",
+      "Acessos separados para administradores e vendedores",
+    ],
+    stack: ["Vue 3", "Quasar", "TypeScript", "Vite", ".NET 10", "SQL Server"],
+    year: 2026,
+    url: "https://www.topcarautomoveises.com.br/",
+    images: {
+      desktop: "/projects/topcar/desktop.webp",
+      mobile: "/projects/topcar/mobile.webp",
+      alt: "Página inicial da TopCar com busca de veículos por marca, modelo e ano",
+      cover: {
+        src: "/projects/topcar/capa.webp",
+        alt: "Fachada de concessionária com dois carros ao pôr do sol",
+      },
+      gallery: [
+        {
+          src: "/projects/topcar/estoque.webp",
+          alt: "Página de estoque da TopCar com filtros à esquerda e cartões de veículos",
+          caption: "No estoque, os filtros só oferecem marcas e modelos que estão disponíveis.",
+        },
+      ],
+    },
+    surface: { bg: "#16181b", ink: "#ffffff" },
+    layout: "cover",
+    demoData: true,
+    hideInOffer: true,
+  },
   {
     slug: "agropulse",
     name: "AgroPulse",
@@ -47,7 +142,8 @@ export const projects: Project[] = [
       mobile: "/projects/agropulse/mobile.webp",
       alt: "Tela de acesso do AgroPulse, com o resumo dos recursos de gestão agrícola",
     },
-    featured: true,
+    surface: { bg: "#143321", ink: "#ffffff" },
+    layout: "tile",
   },
   {
     slug: "ag-clinical",
@@ -71,7 +167,8 @@ export const projects: Project[] = [
       mobile: "/projects/ag-clinical/mobile.webp",
       alt: "Tela de entrada do AG Clinical com agenda, prontuário e financeiro em destaque",
     },
-    featured: true,
+    surface: { bg: "#087a55", ink: "#ffffff" },
+    layout: "tile",
   },
   {
     slug: "vae-mobility",
@@ -96,7 +193,8 @@ export const projects: Project[] = [
       mobile: "/projects/vae-mobility/mobile.webp",
       alt: "Página inicial da VAE Mobility com uma scooter elétrica em destaque",
     },
-    featured: true,
+    surface: { bg: "#20262e", ink: "#ffffff" },
+    layout: "row",
   },
   {
     slug: "alexandre-baiocco-trafego",
@@ -120,7 +218,8 @@ export const projects: Project[] = [
       mobile: "/projects/alexandre-baiocco-trafego/mobile.webp",
       alt: "Página inicial do site de gestão de tráfego de Alexandre Baiocco",
     },
-    featured: false,
+    surface: { bg: "#111214", ink: "#ffffff" },
+    layout: "row",
   },
   {
     slug: "psicologa-amanda-rudio",
@@ -145,11 +244,10 @@ export const projects: Project[] = [
       mobile: "/projects/psicologa-amanda-rudio/mobile.webp",
       alt: "Página inicial do site da psicóloga Amanda Rudio",
     },
-    featured: false,
+    surface: { bg: "#e9e0f8", ink: "#2f2150" },
+    layout: "row",
   },
 ];
-
-export const featuredProjects = projects.filter((p) => p.featured);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

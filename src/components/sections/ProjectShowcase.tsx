@@ -1,65 +1,84 @@
+import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { MediaFrame } from "@/components/ui/MediaFrame";
-import { Meta } from "@/components/ui/Layout";
-import { ArrowUpRight } from "@/components/ui/Icons";
+import { Container } from "@/components/ui/Layout";
 import type { Project } from "@/content/projects";
 import styles from "./ProjectShowcase.module.scss";
 
 type Props = {
   projects: Project[];
   headingLevel?: "h2" | "h3";
+  /** Na página de projetos, as linhas da lista também viram cartões com imagem. */
+  expanded?: boolean;
 };
 
-const layouts = ["left", "right", "wide"] as const;
+const colors = (p: Project) => ({ "--bg": p.surface.bg, "--ink": p.surface.ink }) as React.CSSProperties;
 
-/** Lista editorial de projetos com composições alternadas. */
-export function ProjectShowcase({ projects, headingLevel: Heading = "h3" }: Props) {
+/**
+ * Vitrine em três tamanhos, conforme `layout` em content/projects.ts:
+ * bloco grande com a foto da marca, cartão na cor da marca e lista simples.
+ */
+export function ProjectShowcase({ projects, headingLevel: Heading = "h3", expanded }: Props) {
+  const covers = projects.filter((p) => p.layout === "cover");
+  const tiles = projects.filter((p) => p.layout === "tile" || (expanded && p.layout === "row"));
+  const rows = expanded ? [] : projects.filter((p) => p.layout === "row");
+
   return (
-    <ol className={styles.list}>
-      {projects.map((project, i) => {
-        const layout = layouts[i % layouts.length];
-        const href = `/projetos/${project.slug}`;
-        return (
-          <li key={project.slug} className={clsx(styles.item, styles[layout])}>
-            <article className={styles.article}>
-              <Link href={href} className={styles.media} tabIndex={-1} aria-hidden="true" data-reveal>
-                <MediaFrame
-                  src={project.images.desktop}
-                  alt=""
-                  url={project.url}
-                  sizes={layout === "wide" ? "100vw" : "(min-width: 1024px) 66vw, 100vw"}
-                  className={styles.browser}
-                  interactive
-                />
-                <MediaFrame
-                  src={project.images.mobile}
-                  alt=""
-                  device="phone"
-                  sizes="180px"
-                  className={styles.phone}
-                />
-              </Link>
-
-              <div className={styles.text} data-reveal data-reveal-delay="120">
-                <p className={styles.index}>
-                  <span>{String(i + 1).padStart(2, "0")}</span> {project.category}
-                </p>
-                <Heading className={styles.name}>
-                  <Link href={href} className={styles.titleLink}>
-                    {project.name}
-                  </Link>
-                </Heading>
-                <p className={styles.tagline}>{project.tagline}</p>
-                <Meta items={[project.year, ...project.stack.slice(0, 3)]} />
-                <span className={styles.more} aria-hidden="true">
-                  Ver estudo de caso <ArrowUpRight size={16} />
-                </span>
+    <>
+      <div className={styles.blocks}>
+        {covers.map((p, i) => {
+          const cover = p.images.cover;
+          return (
+            <Link key={p.slug} href={`/projetos/${p.slug}`} className={styles.cover} style={colors(p)}>
+              <Image
+                src={cover?.src ?? p.images.desktop}
+                alt={cover?.alt ?? p.images.alt}
+                fill
+                // a altura manda no corte: no celular a foto é bem mais larga que o bloco
+                sizes="(min-width: 768px) 110vw, 300vw"
+                priority={expanded && i === 0}
+                className={clsx(styles.photo, cover?.raised && styles.raised)}
+              />
+              <div className={styles.caption}>
+                <p className={styles.category}>{p.category}</p>
+                <Heading className={styles.coverName}>{p.name}</Heading>
+                <p>{p.tagline}</p>
+                <span className={styles.more}>Ver o projeto</span>
               </div>
-            </article>
-          </li>
-        );
-      })}
-    </ol>
+            </Link>
+          );
+        })}
+
+        <div className={styles.tiles}>
+          {tiles.map((p) => (
+            <Link key={p.slug} href={`/projetos/${p.slug}`} className={styles.tile} style={colors(p)}>
+              <div>
+                <Heading className={styles.tileName}>{p.name}</Heading>
+                <p>{p.tagline}</p>
+              </div>
+              <div className={styles.screen}>
+                <Image src={p.images.desktop} alt={p.images.alt} fill sizes="(min-width: 1024px) 50vw, 100vw" />
+              </div>
+            </Link>
+          ))}
+        </div>
+      </div>
+
+      {rows.length > 0 && (
+        <Container>
+          <ul className={styles.rows}>
+            {rows.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/projetos/${p.slug}`}>
+                  <Heading className={styles.rowName}>{p.name}</Heading>
+                  <span>{p.category}</span>
+                  <span>{p.year}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      )}
+    </>
   );
 }

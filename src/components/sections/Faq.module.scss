@@ -49,3 +49,27 @@
   color: var(--color-text-muted);
   max-width: var(--measure);
 }
+
+// ---------- Tema claro: lista aberta, só com fios ----------
+:global([data-theme="light"]) {
+  .list {
+    padding-inline: 0;
+    border-bottom: 1px solid var(--color-border);
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .item {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .summary {
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  }
+}

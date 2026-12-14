@@ -18,8 +18,6 @@ export function Footer() {
             </Link>
             <p className={styles.tagline}>
               Sites, aplicativos e sistemas sob medida.
-              <br />
-              Digital, com personalidade.
             </p>
           </div>
 
@@ -75,9 +73,6 @@ export function Footer() {
         <div className={styles.bottom}>
           <p>
             © {year} {site.name}. Todos os direitos reservados.
-          </p>
-          <p className={styles.coords} aria-hidden="true">
-            20.3194° S · 40.3378° W
           </p>
         </div>
       </Container>

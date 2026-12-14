@@ -123,3 +123,19 @@
     color: var(--color-border-strong);
   }
 }
+
+// ---------- Tema claro ----------
+:global([data-theme="light"]) {
+  .tag {
+    color: var(--color-text);
+    font-size: var(--text-sm);
+    text-transform: none;
+    background: var(--color-surface-raised);
+    box-shadow: none;
+    backdrop-filter: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}

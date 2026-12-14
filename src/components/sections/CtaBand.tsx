@@ -1,40 +1,25 @@
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Layout";
-import { ArrowRight, WhatsApp } from "@/components/ui/Icons";
 import { site } from "@/content/site";
+import { LogoVideo } from "./LogoVideo";
 import styles from "./CtaBand.module.scss";
 
-type Props = {
-  title?: React.ReactNode;
-  text?: string;
-};
+type Props = { title?: React.ReactNode };
 
-export function CtaBand({
-  title = (
-    <>
-      Tem uma ideia? <span className="accent">Vamos tirar do papel.</span>
-    </>
-  ),
-  text = "Conte o que você precisa. Respondemos rápido e sem compromisso, direto com quem vai desenvolver.",
-}: Props) {
+/** Fechamento das páginas: a logo se monta e o convite para conversar. Emenda com o footer. */
+export function CtaBand({ title = "Conte o que você precisa resolver." }: Props) {
   return (
-    <section className={styles.cta} aria-labelledby="cta-title">
-      <div className={styles.glow} aria-hidden="true" />
+    <section className={styles.band} aria-labelledby="cta-title">
       <Container>
-        <div className={styles.inner} data-reveal>
-          <p className={styles.eyebrow}>Próximo passo</p>
-          <h2 id="cta-title" className={styles.title}>
-            {title}
-          </h2>
-          <p className={styles.text}>{text}</p>
-          <div className={styles.actions}>
-            <Button href={site.whatsapp.href} external size="lg" icon={<WhatsApp size={18} />}>
-              Chamar no WhatsApp
-            </Button>
-            <Button href="/contatos" variant="secondary" size="lg" icon={<ArrowRight size={18} />}>
-              Enviar uma mensagem
-            </Button>
-          </div>
+        <LogoVideo />
+        <h2 id="cta-title">{title}</h2>
+        <div className={styles.actions}>
+          <Button href={site.whatsapp.href} external>
+            Chamar no WhatsApp
+          </Button>
+          <Button href="/contatos" variant="ghost">
+            Enviar por formulário
+          </Button>
         </div>
       </Container>
     </section>

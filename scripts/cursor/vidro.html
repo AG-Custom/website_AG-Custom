@@ -1,0 +1,62 @@
+<!-- Vidro calculado raio a raio sobre o contorno (sdf.bin). window.render(opções) devolve pixels RGBA em base64. -->
+<canvas id="c"></canvas>
+<script type="module">
+const FS=`#version 300 es
+precision highp float; precision highp sampler2D;
+uniform sampler2D S; uniform mat3 R; uniform vec2 off; uniform float px, span, tint; uniform int mode; out vec4 o;
+const float T=.0755, B=.062, IOR=1.46, SP=1.3;
+float s2(vec2 p){vec2 u=(p+SP/2.)/SP*512.-.5;ivec2 i=ivec2(floor(u));vec2 f=fract(u);i=clamp(i,ivec2(0),ivec2(510));
+ return mix(mix(texelFetch(S,i,0).r,texelFetch(S,i+ivec2(1,0),0).r,f.x),mix(texelFetch(S,i+ivec2(0,1),0).r,texelFetch(S,i+ivec2(1),0).r,f.x),f.y);}
+// as duas faces são abauladas (mais grossas no meio): o vidro vira lente também no miolo
+float sd(vec3 p){float q=s2(p.xy),h=T*(.9+.42*smoothstep(.0,.2,-q));vec2 w=vec2(q+B,abs(p.z)-(h-B));return min(max(w.x,w.y),0.)+length(max(w,0.))-B;}
+vec3 nrm(vec3 p){vec2 e=vec2(.004,0);return normalize(vec3(sd(p+e.xyy)-sd(p-e.xyy),sd(p+e.yxy)-sd(p-e.yxy),sd(p+e.yyx)-sd(p-e.yyx)));}
+float box(vec3 d,vec3 c,vec2 s,float b){vec3 x=normalize(cross(vec3(0,1,0.001),c)),y=cross(c,x);vec2 q=abs(vec2(dot(d,x),dot(d,y)))-s;return smoothstep(b,-b,max(q.x,q.y))*step(0.,dot(d,c));}
+// estúdio: base violeta-acinzentada, para a borda aparecer sobre branco, e três softboxes
+vec3 env(vec3 d){vec3 c=mix(vec3(.30,.22,.58),vec3(1.0,.98,1.08),smoothstep(-.9,.9,d.y*.7+d.z*.5-d.x*.25));
+ c+=vec3(5.)*box(d,normalize(vec3(-.5,.75,.45)),vec2(.42,.16),.05);
+ c+=vec3(3.5)*box(d,normalize(vec3(.9,.25,.3)),vec2(.10,.6),.05);
+ c+=vec3(3.)*box(d,normalize(vec3(-.95,-.2,.2)),vec2(.12,.5),.06);return c;}
+float fres(float c,float a,float b){float r=(a-b)/(a+b);r*=r;return r+(1.-r)*pow(1.-clamp(c,0.,1.),5.);}
+void main(){vec4 acc=vec4(0);vec3 dsp=vec3(0);const int AA=4;
+ for(int j=0;j<AA;j++)for(int i=0;i<AA;i++){
+  vec2 f=(gl_FragCoord.xy+(vec2(i,j)+.5)/float(AA)-.5)*px;vec2 w=vec2(f.x,f.y)+off;
+  mat3 I=transpose(R);vec3 p=I*vec3(w,1.),d=I*vec3(0,0,-1);float t=0.;bool hit=false;
+  for(int k=0;k<90;k++){float h=sd(p+d*t);if(h<.0004){hit=true;break;}t+=h*.8;if(t>2.2)break;}
+  if(!hit)continue;
+  p+=d*t;vec3 n=nrm(p);float F=fres(-dot(d,n),1.,IOR);
+  vec3 C=F*env(R*reflect(d,n)),A=vec3(1.-F);d=refract(d,n,1./IOR);p-=n*.003;bool page=false;vec2 dd=vec2(0);
+  for(int b=0;b<7;b++){float l=0.;for(int k=0;k<70;k++){float h=-sd(p+d*l);if(h<.0004)break;l+=max(h*.85,.0006);if(l>1.6)break;}
+   p+=d*l;A*=exp(-vec3(.62,.85,.16)*l*tint);n=nrm(p);vec3 e=refract(d,-n,IOR);
+   if(dot(e,e)<.5){d=reflect(d,-n);p-=n*.003;continue;}
+   float G=fres(dot(e,n),1.,IOR);vec3 W=R*e,q=R*p;
+   if(W.z<-.45){page=true;float H=(q.z+.16)/-W.z;dd=q.xy+W.xy*H-w;A*=1.-G;C+=A/(1.-G+1e-4)*G*env(R*reflect(d,-n));}else{C+=A*env(W);A=vec3(0);}
+   break;}
+  if(!page)A=vec3(0);
+  float m=min(A.r,min(A.g,A.b));C+=(A-m)*.92;acc+=vec4(min(C,vec3(1.-m)),1.-m);
+  if(page)dsp+=vec3(dd,1.);else dsp+=vec3(0,0,.0001);}
+ float q=float(AA*AA);
+ if(mode==0)o=acc/q;else{vec2 v=dsp.z>.5?dsp.xy/dsp.z:vec2(0);o=vec4(.5+v.x/span,.5-v.y/span,acc.a>0.||dsp.z>0.?1.:0.,1.);}
+}`;
+const c=document.getElementById('c'),g=c.getContext('webgl2',{premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:false});
+const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));return x};
+const P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0,1);}`));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);
+const U=n=>g.getUniformLocation(P,n);
+g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.R32F,512,512,0,g.RED,g.FLOAT,new Float32Array(await(await fetch('sdf.bin')).arrayBuffer()));
+g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);
+const K=await(await fetch('contorno.json')).json();
+const mul=(a,b)=>a.map((r,i)=>b[0].map((_,j)=>r.reduce((s,_,k)=>s+a[i][k]*b[k][j],0)));
+// pose de repouso: a mesma inclinação da imagem de referência (frente levemente para cima e para a direita)
+const D=[.1541,.2301,.9609],up=(()=>{const k=D[1],v=[-D[0]*k,1-D[1]*k,-D[2]*k],l=Math.hypot(...v);return v.map(x=>x/l)})(),rt=[up[1]*D[2]-up[2]*D[1],up[2]*D[0]-up[0]*D[2],up[0]*D[1]-up[1]*D[0]];
+const R0=[0,1,2].map(i=>[rt[i],up[i],D[i]]);
+window.render=({frame,grid,tilt,mode=0,span=1,tint=.24,view=1.22,tip=[.11,.10]})=>{
+ c.width=c.height=frame*grid;g.uniform1f(U('px'),view/frame);g.uniform1i(U('mode'),mode);g.uniform1f(U('span'),span);g.uniform1f(U('tint'),tint);g.enable(g.SCISSOR_TEST);g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);
+ for(let y=0;y<grid;y++)for(let x=0;x<grid;x++){const s=v=>grid>1?(v/(grid-1)*2-1)*tilt*Math.PI/180:0,a=s(x),b=s(y);
+  const M=mul(mul([[1,0,0],[0,Math.cos(b),-Math.sin(b)],[0,Math.sin(b),Math.cos(b)]],[[Math.cos(a),0,Math.sin(a)],[0,1,0],[-Math.sin(a),0,Math.cos(a)]]),R0);
+  // a ponta fica sempre no mesmo pixel do quadro: é ela que aponta
+  let t=[0,0],m=1e9;for(const[u,v]of K)for(const z of[-.0255,.0255]){const X=M[0][0]*u+M[0][1]*v+M[0][2]*z,Y=M[1][0]*u+M[1][1]*v+M[1][2]*z;if(X-Y*1.25<m){m=X-Y*1.25;t=[X,Y]}}
+  const ox=x*frame,oy=(grid-1-y)*frame;g.uniformMatrix3fv(U('R'),true,M.flat());
+  g.uniform2f(U('off'),t[0]-tip[0]*view-ox*view/frame,t[1]+tip[1]*view-view-oy*view/frame);g.viewport(0,0,c.width,c.height);g.scissor(ox,oy,frame,frame);g.drawArrays(g.TRIANGLE_STRIP,0,3)}
+ const w=c.width,b=new Uint8Array(w*w*4);g.readPixels(0,0,w,w,g.RGBA,g.UNSIGNED_BYTE,b);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(0,b.subarray(i,i+32768));return btoa(s)};
+document.title='ok';
+</script>

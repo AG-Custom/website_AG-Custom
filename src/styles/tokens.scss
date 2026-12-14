@@ -182,3 +182,77 @@
     --glass-blur: 12px;
   }
 }
+
+// ---------------------------------------------------------------------------
+// Tema claro: site institucional (grupo (site) + 404), aplicado pelo SiteTheme.
+// A landing page de oferta e as artes continuam no tema escuro acima.
+// ---------------------------------------------------------------------------
+[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #ffffff;
+  --color-bg-deep: #f3f3f4;
+  --color-surface: #ffffff;
+  --color-surface-raised: #f3f3f4;
+  --color-border: #dfe0e3;
+  --color-border-strong: #8b8e94;
+  --color-text: #111214;
+  --color-text-muted: #5c5f66;
+  --color-text-subtle: #6b6e75;
+  --color-accent: #582ec9; /* o violeta das barras da logo */
+  --color-accent-hover: #582ec9;
+  --color-accent-soft: rgb(88 46 201 / 0.14);
+  --color-success: #157a3c;
+  --color-danger: #b3261e;
+  --color-night: var(--gray-950); /* faixa de fechamento */
+
+  /* Fundos suaves das cenas (etapas, sobre, perguntas): dão cor sem brigar com os projetos */
+  --tint-sage: #d3e6d5;
+  --tint-butter: #f5e2ab;
+  --tint-sky: #cbdff5;
+  --tint-lilac: #dcd3fa;
+  --tint-peach: #f8dccb;
+
+  /* Vidro claro: só sobre imagem ou cor, onde ele tem o que refletir */
+  --glass-blur: 26px;
+  --glass-brightness: 1.35;
+  --glass-subtle-bg: rgb(255 255 255 / 0.72);
+  --glass-bg: rgb(255 255 255 / 0.8);
+  --glass-strong-bg: rgb(255 255 255 / 0.82);
+  --glass-gloss: linear-gradient(transparent, transparent);
+  --glass-tint: linear-gradient(transparent, transparent);
+  --glass-noise: linear-gradient(transparent, transparent);
+  --glass-edge: linear-gradient(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.45));
+  --glass-edge-hover: var(--glass-edge);
+  --glass-highlight: inset 0 1px 0 #ffffff;
+  --glass-shadow: 0 18px 50px rgb(0 0 0 / 0.18);
+  --glass-shadow-hover: 0 22px 60px rgb(0 0 0 / 0.24);
+
+  /* --font-host é injetada pelo next/font no SiteTheme. Uma família só. */
+  --font-display: var(--font-host), system-ui, sans-serif;
+  --font-body: var(--font-host), system-ui, sans-serif;
+  --font-mono: var(--font-host), system-ui, sans-serif;
+
+  --text-display: clamp(2.6rem, 7vw, 6.75rem);
+  --text-h1: clamp(2.5rem, 6vw, 5.5rem);
+  --text-h2: clamp(2.25rem, 5.4vw, 5rem);
+  --text-h3: clamp(1.6rem, 2.6vw, 2.5rem);
+  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+  --leading-body: 1.5;
+  --tracking-wide: 0;
+
+  --section-y: clamp(88px, 12vw, 184px);
+  --container-max: 1600px;
+  --gutter: clamp(16px, 4vw, 56px);
+  --stage-gap: clamp(8px, 1.4vw, 20px); /* margem lateral dos blocos grandes */
+  --radius-xl: clamp(20px, 2.4vw, 36px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="light"] {
+    --glass-subtle-bg: rgb(255 255 255 / 0.94);
+    --glass-bg: rgb(255 255 255 / 0.95);
+    --glass-strong-bg: rgb(255 255 255 / 0.97);
+  }
+}

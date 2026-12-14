@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { Container, SectionHeader } from "@/components/ui/Layout";
+import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Layout";
 import { FaqList } from "@/components/sections/Faq";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { faq } from "@/content/home";
+import { site } from "@/content/site";
 import styles from "../pages.module.scss";
 
 export const metadata: Metadata = {
@@ -25,19 +27,17 @@ export default function FaqPage() {
   return (
     <>
       <div className={styles.pageTop}>
-        <Container size="narrow">
-          <SectionHeader
-            as="h1"
-            index="01"
-            eyebrow="FAQ"
-            title={
-              <>
-                Perguntas <span className="accent">frequentes</span>.
-              </>
-            }
-            lead="Não encontrou sua dúvida? Chame no WhatsApp e responda direto com a gente."
-          />
-          <FaqList />
+        <Container>
+          <div className={styles.split}>
+            <div className={styles.splitHead}>
+              <h1>Perguntas frequentes</h1>
+              <p>Não encontrou sua dúvida? Quem responde no WhatsApp é quem desenvolve.</p>
+              <Button href={site.whatsapp.href} external variant="ghost">
+                Perguntar no WhatsApp
+              </Button>
+            </div>
+            <FaqList />
+          </div>
         </Container>
       </div>
       <CtaBand />

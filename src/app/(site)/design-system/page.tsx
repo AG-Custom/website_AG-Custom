@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
-import { Container, Meta, SectionHeader, Tag } from "@/components/ui/Layout";
+import { Container, Tag } from "@/components/ui/Layout";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { MediaFrame } from "@/components/ui/MediaFrame";
 import { Logo } from "@/components/ui/Logo";
-import { ArrowRight, ArrowUpRight, WhatsApp } from "@/components/ui/Icons";
 import { FaqList } from "@/components/sections/Faq";
 import { projects } from "@/content/projects";
 import pageStyles from "../pages.module.scss";
@@ -16,26 +16,22 @@ export const metadata: Metadata = {
 
 const colors = [
   ["--color-bg", "Fundo"],
-  ["--color-bg-deep", "Fundo profundo"],
-  ["--color-surface", "Superfície"],
-  ["--color-surface-raised", "Superfície elevada"],
+  ["--color-surface-raised", "Fundo de apoio"],
+  ["--color-border", "Fios"],
   ["--color-text", "Texto"],
   ["--color-text-muted", "Texto secundário"],
-  ["--color-text-subtle", "Metadados"],
-  ["--color-accent", "Destaque / ação"],
-  ["--color-accent-hover", "Destaque hover"],
-  ["--color-brand", "Marca (índigo)"],
-  ["--color-brand-deep", "Marca escura"],
+  ["--color-accent", "Barra da logo, hover e foco"],
+  ["--color-night", "Faixa de fechamento"],
   ["--color-success", "Sucesso"],
 ];
 
 const type = [
-  ["--text-display", "Display", "Sob medida."],
+  ["--text-display", "Display", "Topo da home"],
   ["--text-h1", "H1", "Título de página"],
   ["--text-h2", "H2", "Título de seção"],
   ["--text-h3", "H3", "Título de card"],
   ["--text-lg", "Lead", "Texto de apoio com mais destaque."],
-  ["--text-base", "Corpo", "Texto corrido em Geist Sans, 17px, entrelinha 1.65."],
+  ["--text-base", "Corpo", "Texto corrido em Host Grotesk, entrelinha 1.5."],
   ["--text-sm", "Pequeno", "Legendas e textos auxiliares."],
 ];
 
@@ -44,16 +40,10 @@ export default function DesignSystemPage() {
   return (
     <div className={pageStyles.pageTop}>
       <Container>
-        <SectionHeader
+        <SectionHead
           as="h1"
-          index="DS"
-          eyebrow="Documentação viva · uso interno"
-          title={
-            <>
-              Design System <span className="accent">AG Custom</span>.
-            </>
-          }
-          lead="Tokens em src/styles/tokens.scss e componentes em src/components/ui. Especificação completa em docs/design-system.md."
+          title="Design system"
+          lead="Tema claro do site institucional. Tokens em src/styles/tokens.scss e componentes em src/components/ui. Especificação completa em docs/design-system.md."
         />
 
         <section className={styles.block}>
@@ -68,44 +58,39 @@ export default function DesignSystemPage() {
             ))}
           </div>
           <p className={styles.note}>
-            Regra do violeta: no máximo um destaque violeta por tela, além do foco (CTA principal ou uma
-            palavra-chave do título).
+            O violeta vem das barras da logo. Ele marca a aba ativa, o hover e o foco, e nunca colore
+            palavras de um título. A cor forte das telas vem dos projetos dos clientes.
           </p>
         </section>
 
         <section className={styles.block}>
-          <h2 className={styles.h}>Vidro (dark glass)</h2>
+          <h2 className={styles.h}>Vidro claro</h2>
           <p className={styles.note}>
-            Mixin <code>@include glass($level)</code> + <code>glass-lift</code>. O vidro marca hierarquia:
-            navegação, painéis, cards e ações. Texto corrido nunca fica sobre vidro muito transparente.
-            Com &ldquo;reduzir transparência&rdquo; ativo no sistema, o vidro fica bem mais opaco e sem
-            refração. A refração (<code>$liquid: true</code>) só aparece em navegadores Chromium.
+            Mixin <code>@include glass($level)</code>. Só na navegação e sobre foto ou cor, onde ele tem o
+            que refletir. Sobre branco, use fios ou o fundo de apoio. Com &ldquo;reduzir
+            transparência&rdquo; ativo no sistema, o vidro fica quase opaco.
           </p>
           <div className={styles.glassStage}>
             <div className={styles.glassSubtle}>
               <strong>subtle</strong>
-              <code>chips, tags, campos</code>
+              <code>detalhes</code>
             </div>
             <div className={styles.glassBase}>
               <strong>base</strong>
-              <code>cards e painéis</code>
+              <code>legendas e demonstrações</code>
             </div>
             <div className={styles.glassStrong}>
               <strong>strong</strong>
-              <code>header, menus</code>
+              <code>menu e abas</code>
             </div>
-            <a href="#" className={styles.glassInteractive} data-sheen>
-              <strong>interativo</strong>
-              <code>base + reflexo + elevação</code>
-            </a>
           </div>
         </section>
 
         <section className={styles.block}>
           <h2 className={styles.h}>Tipografia</h2>
           <p className={styles.note}>
-            Títulos, labels e números: <code>--font-display</code> / <code>--font-mono</code> (Geist Mono).
-            Texto corrido: <code>--font-body</code> (Geist Sans). Fontes provisórias até a definição da licença.
+            Uma família só, Host Grotesk (licença aberta): 400 no texto e 500 nos títulos e botões. A
+            hierarquia vem do tamanho.
           </p>
           <div className={styles.typeList}>
             {type.map(([token, label, text], i) => (
@@ -131,30 +116,23 @@ export default function DesignSystemPage() {
         <section className={styles.block}>
           <h2 className={styles.h}>Botões</h2>
           <div className={styles.row}>
-            <Button href="#" icon={<ArrowUpRight size={18} />}>
-              Primary
-            </Button>
-            <Button href="#" variant="secondary" icon={<ArrowRight size={18} />}>
+            <Button href="#">Primary</Button>
+            <Button href="#" variant="secondary">
               Secondary
             </Button>
-            <Button href="#" variant="ghost" icon={<ArrowUpRight size={16} />}>
+            <Button href="#" variant="ghost">
               Ghost
-            </Button>
-            <Button href="#" size="lg" icon={<WhatsApp size={18} />}>
-              Primary large
             </Button>
             <Button disabled>Desabilitado</Button>
           </div>
         </section>
 
         <section className={styles.block}>
-          <h2 className={styles.h}>Tags, metadados e marca</h2>
+          <h2 className={styles.h}>Tags e marca</h2>
           <div className={styles.row}>
             <Tag>Vue 3</Tag>
             <Tag>.NET 10</Tag>
-            <Tag tone="accent">Em produção</Tag>
           </div>
-          <Meta items={[2026, "Sistema web", "Vue 3", "Quasar"]} />
           <div className={styles.row}>
             <Logo size={48} />
             <span style={{ color: "var(--color-text-muted)" }}>
@@ -166,7 +144,7 @@ export default function DesignSystemPage() {
         <section className={styles.block}>
           <h2 className={styles.h}>MediaFrame</h2>
           <div className={styles.media}>
-            <MediaFrame src={sample.images.desktop} alt="" url={sample.url} sizes="60vw" />
+            <MediaFrame src={sample.images.desktop} alt="" sizes="60vw" />
             <div className={styles.phone}>
               <MediaFrame src={sample.images.mobile} alt="" device="phone" sizes="200px" />
             </div>
@@ -175,16 +153,7 @@ export default function DesignSystemPage() {
 
         <section className={styles.block}>
           <h2 className={styles.h}>Cabeçalho de seção</h2>
-          <SectionHeader
-            index="02"
-            eyebrow="Projetos"
-            title={
-              <>
-                Título com <span className="accent">destaque</span>.
-              </>
-            }
-            lead="Lead opcional à direita no desktop."
-          />
+          <SectionHead title="Título da seção." lead="Apoio curto, à direita no desktop." />
         </section>
 
         <section className={styles.block}>

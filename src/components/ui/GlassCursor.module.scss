@@ -1,0 +1,45 @@
+// Quadro de 64px com a ponta da seta em (11%, 10%): esse ponto é o (0, 0) do mouse.
+// display: none fora do mouse: celular e tablet nem baixam a imagem.
+.cursor {
+  display: none;
+  position: fixed;
+  top: -6.4px;
+  left: -7.04px;
+  z-index: 2147483000;
+  width: 64px;
+  height: 64px;
+  transform-origin: 11% 10%;
+  visibility: hidden;
+  pointer-events: none;
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    display: block;
+  }
+}
+
+.lens,
+.glass {
+  position: absolute;
+  inset: 0;
+}
+
+.glass {
+  background: url("/cursor/seta.webp") 50% 50% / 700% 700% no-repeat;
+}
+
+// a distorção só existe no Chromium (ver .liquid em app/layout.tsx)
+.lens {
+  display: none;
+  -webkit-mask: url("/cursor/forma.webp") center / 100% 100% no-repeat;
+  mask: url("/cursor/forma.webp") center / 100% 100% no-repeat;
+
+  :global(html.liquid) & {
+    display: block;
+    backdrop-filter: url("#cursor-lens");
+  }
+}
+
+// esconder o cursor do sistema é global: ver [data-glass-cursor] em styles/globals.scss
+:global(html[data-glass-cursor="on"]) .cursor {
+  visibility: visible;
+}

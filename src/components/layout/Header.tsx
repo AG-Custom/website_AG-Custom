@@ -7,7 +7,7 @@ import clsx from "clsx";
 import { nav, site } from "@/content/site";
 import { Logo } from "@/components/ui/Logo";
 import { Button } from "@/components/ui/Button";
-import { ArrowUpRight, WhatsApp, Mail } from "@/components/ui/Icons";
+import { WhatsApp, Mail } from "@/components/ui/Icons";
 import styles from "./Header.module.scss";
 
 export function Header() {
@@ -79,7 +79,6 @@ export function Header() {
         <div className={styles.inner}>
           <Link href="/" className={styles.brand} aria-label="AG Custom — página inicial">
             <Logo size={24} title="" />
-            <span className={styles.wordmark}>AG Custom</span>
           </Link>
 
           <nav aria-label="Principal" className={styles.desktopNav}>
@@ -99,8 +98,8 @@ export function Header() {
           </nav>
 
           <div className={styles.actions}>
-            <Button href="/contatos" size="md" icon={<ArrowUpRight size={16} />} className={styles.cta}>
-              Começar um projeto
+            <Button href={site.whatsapp.href} external size="md" className={styles.cta}>
+              WhatsApp
             </Button>
 
             <button
@@ -127,10 +126,10 @@ export function Header() {
         inert={!open}
         aria-hidden={!open}
       >
-        <nav aria-label="Menu" className={styles.menuNav}>
+        <nav aria-label="Menu">
           <ul>
             {[{ href: "/", label: "Início" }, ...nav].map((item, i) => (
-              <li key={item.href} style={{ "--i": i } as React.CSSProperties}>
+              <li key={item.href}>
                 <Link
                   ref={i === 0 ? firstLinkRef : undefined}
                   href={item.href}
@@ -138,8 +137,7 @@ export function Header() {
                   onClick={() => setOpen(false)}
                   aria-current={item.href === pathname ? "page" : undefined}
                 >
-                  <span className={styles.menuIndex}>{String(i + 1).padStart(2, "0")}</span>
-                  <span>{item.label}</span>
+                  {item.label}
                 </Link>
               </li>
             ))}

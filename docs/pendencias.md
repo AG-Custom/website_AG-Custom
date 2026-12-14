@@ -1,5 +1,14 @@
 # Pendências — material e decisões para o redesign
 
+## Site claro, Ceci's e TopCar (14/12/2026)
+
+- [x] **Links** da Ceci's Chicken e da TopCar incluídos em 14/12/2026. A Ceci's ainda usa o endereço da Vercel: se ganhar domínio próprio, trocar `url` em `src/content/projects.ts`.
+- [x] **Autorização** das duas lojas para aparecer no portfólio: confirmada em 14/12/2026.
+- [ ] **Foto da TopCar:** a capa usa a imagem do topo do site deles. Confirmar se é a loja de verdade ou uma imagem ilustrativa.
+- [ ] **Telas da Ceci's e da TopCar** foram feitas com o sistema real e dados fictícios. Trocar por telas definitivas, se quiserem.
+- [ ] **Telas internas** do AgroPulse e do AG Clinical (hoje só aparece o login).
+- [ ] **Texto do "Sobre"**: é o original. Um texto mais concreto, com nome e foto dos dois sócios, combinaria melhor com o site novo.
+
 ## Status após a implementação (16/11/2026)
 
 O redesign foi implementado no branch `redesign` com as respostas abaixo. **Ainda em aberto / a confirmar:**

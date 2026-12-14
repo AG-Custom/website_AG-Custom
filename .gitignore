@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Geração de posts do Instagram: roda SÓ LOCAL, nada disso sobe para o git/Vercel.
+# (guia em docs/posts/README.md; o script "arte" do package.json depende destes arquivos)
+/docs/posts/
+/marketing/
+/scripts/export-arte.mjs
+/src/app/(arte)/
+/src/components/arte/
+/public/arte/
+
+# Modelo 3D original do cursor (119 MB, acima do limite do GitHub)
+/docs/cursor/mouse.glb

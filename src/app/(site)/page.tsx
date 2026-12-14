@@ -1,65 +1,42 @@
 import { Button } from "@/components/ui/Button";
-import { Container, Section, SectionHeader } from "@/components/ui/Layout";
-import { ArrowRight } from "@/components/ui/Icons";
+import { Container } from "@/components/ui/Layout";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { Hero } from "@/components/sections/Hero";
-import { ProofStrip } from "@/components/sections/ProofStrip";
 import { ProjectShowcase } from "@/components/sections/ProjectShowcase";
 import { Services } from "@/components/sections/Services";
-import { Differentials, Process } from "@/components/sections/Differentials";
+import { Process } from "@/components/sections/Process";
 import { About } from "@/components/sections/About";
-import { FaqList } from "@/components/sections/Faq";
+import { FaqChat } from "@/components/sections/FaqChat";
 import { CtaBand } from "@/components/sections/CtaBand";
-import { featuredProjects, projects } from "@/content/projects";
+import { projects } from "@/content/projects";
+import styles from "./pages.module.scss";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <ProofStrip />
 
-      <Section id="projetos" labelledBy="projetos-title">
+      <section id="projetos" className={styles.section} aria-labelledby="projetos-title">
         <Container>
-          <SectionHeader
-            index="02"
-            eyebrow="Projetos"
+          <SectionHead
             id="projetos-title"
-            title={
-              <>
-                Trabalho real, <span className="accent">em produção</span>.
-              </>
-            }
-            lead="Sistemas, plataformas e sites que estão no ar e fazem parte da rotina dos nossos clientes."
+            title="Trabalho que já está na rua."
+            lead="Sistemas, plataformas e sites que fazem parte da rotina dos nossos clientes."
             aside={
-              <Button href="/projetos" variant="ghost" icon={<ArrowRight size={16} />}>
+              <Button href="/projetos" variant="ghost">
                 Todos os {projects.length} projetos
               </Button>
             }
           />
-          <ProjectShowcase projects={featuredProjects} />
         </Container>
-      </Section>
+        <ProjectShowcase projects={projects} />
+      </section>
 
       <Services />
-      <Differentials />
       <Process />
       <About />
 
-      <Section labelledBy="faq-title">
-        <Container size="narrow">
-          <SectionHeader
-            index="07"
-            eyebrow="Perguntas frequentes"
-            id="faq-title"
-            title="Antes de começar, talvez você queira saber."
-          />
-          <FaqList limit={4} />
-          <div style={{ marginTop: "var(--space-8)" }}>
-            <Button href="/faq" variant="ghost" icon={<ArrowRight size={16} />}>
-              Ver todas as perguntas
-            </Button>
-          </div>
-        </Container>
-      </Section>
+      <FaqChat />
 
       <CtaBand />
     </>

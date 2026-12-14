@@ -1,4 +1,54 @@
-# Design System — AG Custom (v1)
+# Design System — AG Custom (v2)
+
+## Tema claro do site (dez/2026)
+
+O site institucional usa o tema claro. **Tudo a partir de "Por que um Design System" descreve o tema escuro**, que continua valendo para a landing de oferta e as artes. Referência visual aprovada: [propostas/visual-claro](propostas/visual-claro/index.html). Versão viva: `/design-system`.
+
+| Papel | Token | Valor |
+|---|---|---|
+| Fundo / fundo de apoio | `--color-bg` / `--color-surface-raised` | `#ffffff` / `#f3f3f4` |
+| Texto / secundário | `--color-text` / `--color-text-muted` | `#111214` / `#5c5f66` |
+| Fios | `--color-border` | `#dfe0e3` |
+| Barra da logo, hover, foco | `--color-accent` | `#582ec9` |
+| Faixa de fechamento e rodapé | `--color-night` | `#0f1113` |
+
+- **Tipografia:** só Host Grotesk. Peso 400 no texto, 500 em títulos e botões. A hierarquia vem do tamanho (`--text-display` até 108px), não de cor ou caixa-alta.
+- **Cor:** a interface é preta e branca. A cor forte vem de `surface`, a cor da marca de cada projeto.
+- **Assinatura:** a barra da logo (retângulo ou trapézio violeta) marca a aba ativa, a página atual e a primeira etapa do processo.
+- **Vidro claro:** navegação, abas, legendas e cartões das demos, sempre sobre foto ou cor. Sobre branco, use fios ou o fundo de apoio. Com "reduzir transparência", fica quase opaco.
+- **Botões:** pílula preta (primário), contorno (secundário), texto sublinhado (ghost). A faixa escura troca o primário para branco com `--btn-bg`, `--btn-bg-hover` e `--btn-ink`.
+- **Forma:** blocos de ponta a ponta com margem `--stage-gap` e raio `--radius-xl`. Dentro das seções, fios em vez de cartões.
+- **Movimento:** pouco. A barra das abas desliza, o pedido novo entra na lista, a logo se monta no fechamento. Tudo para com `prefers-reduced-motion`.
+- **Demos** (`components/sections/demos`): dados fictícios em `content/demos.ts`, com o aviso visível. Nada é enviado a lugar nenhum.
+
+---
+
+### Fundos suaves
+
+Etapas, Sobre e Perguntas ficam em blocos coloridos (`--tint-sage`, `--tint-butter`, `--tint-sky`, `--tint-lilac`, `--tint-peach`).
+
+| Seção | Componente | Como é |
+|---|---|---|
+| Etapas | `Process` | quatro cartões baixos, cada um com um sinal pequeno animado e uma frase; sem telas |
+| Sobre | `About` | bloco baixo (~450px) com título em duas linhas e números; história, missão e valores recolhidos |
+| Perguntas | `FaqChat` | a pessoa escolhe a pergunta e a resposta chega como mensagem (a página `/faq` segue em lista) |
+
+### Cursor de vidro
+
+`components/ui/GlassCursor`, só no site. Seta 3D de vidro que deixa ver e entorta o que está atrás.
+
+| Situação | Comportamento |
+|---|---|
+| Parado | 64px de quadro, seta de uns 50px; a ponta é a posição exata do mouse |
+| Em movimento | inclina na direção do movimento (49 poses em `seta.webp`) |
+| Link ou botão | 1,12×; ao clicar, encolhe |
+| Título a partir de 40px | 1,9× |
+| Campo de texto, toque, "reduzir movimento" | cursor do sistema |
+| Safari, Firefox e "reduzir transparência" | vidro transparente, sem entortar |
+
+A barra de rolagem (`components/ui/GlassScrollbar`) usa o mesmo acabamento, por cima da página, só com mouse. Rolagem por roda e teclado continua nativa.
+
+# Tema escuro (oferta e artes)
 
 _**Implementado** no branch `redesign` (v1.1: camada de vidro, seção 0): tokens em `src/styles/tokens.scss`, mixins em `src/styles/_mixins.scss`, componentes em `src/components/ui/` e documentação viva em `/design-system`. Quando código e este documento divergirem, vale o código._
 

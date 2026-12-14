@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { ArrowUpRight, WhatsApp } from "@/components/ui/Icons";
+import { WhatsApp } from "@/components/ui/Icons";
 import { site } from "@/content/site";
 import styles from "./contatos.module.scss";
 
@@ -101,7 +101,7 @@ export function ContactForm() {
       </div>
 
       <div className={styles.formFooter}>
-        <Button type="submit" size="lg" disabled={status === "sending"} icon={<ArrowUpRight size={18} />}>
+        <Button type="submit" size="lg" disabled={status === "sending"}>
           {status === "sending" ? "Enviando…" : "Enviar mensagem"}
         </Button>
 

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Proposta visual clara</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Protótipo para aprovação. Não faz parte do site: serve só para decidir a direção antes de implementar. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#111214;--soft:#5c5f66;--line:#dfe0e3;--wash:#f3f3f4;--bar:#582ec9;--night:#0f1113;--gut:clamp(16px,4vw,56px);--ease:cubic-bezier(.65,0,.25,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Host Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}img,video{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--bar);outline-offset:3px}
+h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+
+/* vidro claro: só aparece sobre imagem ou cor, onde ele tem o que refletir */
+.glass{background:rgb(255 255 255/.8);backdrop-filter:blur(26px) saturate(1.8) brightness(1.35);-webkit-backdrop-filter:blur(26px) saturate(1.8) brightness(1.35);box-shadow:inset 0 0 0 1px rgb(255 255 255/.55),inset 0 1px 0 #fff,0 18px 50px rgb(0 0 0/.18)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:500;transition:background .2s}
+.btn:hover{background:var(--bar)}.btn.light{background:#fff;color:var(--ink)}.btn.light:hover{background:#e6defc}
+.link{font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.link:hover{text-decoration-thickness:3px;text-decoration-color:var(--bar)}
+
+nav{position:sticky;top:12px;z-index:9;margin:12px var(--gut) 0;padding:8px 8px 8px 20px;border-radius:99px;display:flex;align-items:center;gap:28px;box-shadow:inset 0 0 0 1px rgb(17 18 20/.08),0 8px 30px rgb(17 18 20/.07)}
+nav img{height:24px;width:auto}nav div{display:flex;gap:28px;margin-inline:auto}nav div a:hover{color:var(--bar)}nav .btn{min-height:44px;padding:0 20px}
+
+.hero{padding:clamp(48px,8vw,112px) var(--gut) clamp(28px,4vw,56px);display:grid;gap:28px 56px;align-items:end;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.hero h1{font-size:clamp(42px,7vw,108px)}
+.hero p{color:var(--soft);margin-bottom:24px;max-width:38ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center}
+
+/* palco das demos */
+.stage{position:relative;margin:0 clamp(8px,1.4vw,20px);border-radius:clamp(20px,2.4vw,36px);overflow:hidden;isolation:isolate;padding:clamp(16px,2.4vw,36px);min-height:660px;display:flex;flex-direction:column;gap:24px;transition:background .6s}
+.stage[data-d=cecis]{background:#1c110a}.stage[data-d=agro]{background:#143321}.stage[data-d=clinical]{background:#0b9a6c}.stage:not([data-d=cecis]) .demo{justify-content:center;grid-template-columns:minmax(0,400px) minmax(0,620px);align-items:stretch;align-content:center;gap:16px}.stage:not([data-d=cecis]) .card{padding:28px}
+.stage>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;z-index:-1;transition:opacity .6s}
+.stage:not([data-d=cecis])>img{opacity:0}
+.tabs{align-self:center;display:flex;padding:5px;border-radius:99px;position:relative}
+.tabs button{min-height:44px;padding:0 20px;border-radius:99px;font-weight:500;position:relative;white-space:nowrap}
+.tabs i{position:absolute;bottom:9px;height:4px;background:var(--bar);transition:left .55s var(--ease),width .55s var(--ease);clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 100%,0 100%)}
+.demo{flex:1;display:grid;grid-template-columns:minmax(0,350px) minmax(0,560px);gap:clamp(16px,3vw,48px);justify-content:space-between;align-items:center;width:100%;max-width:1240px;margin:auto}
+.card{border-radius:24px;padding:20px}
+.card h3{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}.card small,.hint{font-size:14px;color:#43464c}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgb(17 18 20/.12)}
+.row>span{flex:1;line-height:1.25}.row b{font-weight:600;font-variant-numeric:tabular-nums}.row small{display:block}
+.row img{width:64px;height:52px;object-fit:cover;border-radius:12px}
+.qty{display:flex;align-items:center;gap:2px}.qty button{width:44px;height:44px;border-radius:50%;font-size:22px;line-height:1}.qty button:hover{background:#fff}.qty b{width:18px;text-align:center}
+.full{width:100%;margin-top:12px}.btn[disabled]{background:rgb(17 18 20/.25);cursor:default}
+.list{margin-top:14px}
+.act{min-height:44px;padding:0 16px;border-radius:99px;background:#fff;font-weight:500;white-space:nowrap;box-shadow:0 1px 4px rgb(0 0 0/.12)}.act:hover{background:var(--ink);color:#fff}
+.ok{font-weight:500;color:#125c34;white-space:nowrap}
+.new{animation:in .6s var(--ease)}@keyframes in{from{opacity:0;transform:translateY(-16px)}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 8px}.steps i{height:6px;border-radius:2px;background:rgb(17 18 20/.15);transition:background .4s}.steps i.on{background:var(--bar)}
+.big{font-size:44px;letter-spacing:-.04em;font-weight:500;line-height:1.1;font-variant-numeric:tabular-nums}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.slots button{min-height:48px;border-radius:14px;background:#fff;font-weight:500}.slots button:hover{background:var(--ink);color:#fff}.slots button[disabled]{background:transparent;color:#5c6b64;text-decoration:line-through;cursor:default}
+.foot{color:var(--soft);font-size:15px;text-align:center;padding:14px 16px 0}
+
+section{padding-top:clamp(88px,12vw,184px)}
+.head{padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px 56px;align-items:end;margin-bottom:clamp(32px,5vw,72px)}
+.head h2{font-size:clamp(36px,5.4vw,80px)}.head p{color:var(--soft);max-width:40ch}
+
+.work{position:relative;display:block;margin:0 clamp(8px,1.4vw,20px) 16px;border-radius:clamp(20px,2.4vw,36px);overflow:hidden;height:clamp(520px,58vw,820px);background:#1c110a}
+.work>img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}.work:hover>img{transform:scale(1.025)}
+.red{background:#bf2317}.red>img{position:absolute;right:6%;width:auto;max-width:none;mask-image:linear-gradient(90deg,transparent,#000 25%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 25%)}
+.cap{position:absolute;left:clamp(12px,2vw,28px);bottom:clamp(12px,2vw,28px);width:min(440px,calc(100% - 24px));border-radius:24px;padding:26px}
+.cap h3{font-size:clamp(32px,3.6vw,48px)}.cap p{margin:10px 0 16px}.cap small{font-size:15px;color:#43464c;display:block}
+.pair{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin:0 clamp(8px,1.4vw,20px)}
+.tile{border-radius:clamp(20px,2.4vw,36px);overflow:hidden;padding:clamp(22px,3vw,44px) clamp(22px,3vw,44px) 0;display:flex;flex-direction:column;gap:28px;justify-content:space-between;min-height:560px;color:#fff}
+.tile h3{font-size:clamp(30px,3.4vw,46px)}.tile p{margin-top:10px;max-width:34ch}.tile img{border-radius:14px 14px 0 0;width:100%;height:290px;object-fit:cover;object-position:left top;box-shadow:0 -10px 50px rgb(0 0 0/.25)}
+.index{margin:48px var(--gut) 0;border-bottom:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:1.4fr 1.6fr auto;gap:24px;align-items:baseline;padding:22px 0;border-top:1px solid var(--line)}
+.index b{font-weight:500;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.025em}.index span{color:var(--soft)}.index a:hover b{color:var(--bar)}
+
+.ways{display:grid;grid-template-columns:1.7fr 1fr;border-block:1px solid var(--line)}
+.ways>div{padding:clamp(28px,4vw,64px) var(--gut);display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.ways>div+div{background:var(--wash)}
+.ways h3{font-size:clamp(30px,3.6vw,52px)}.ways p{max-width:46ch;color:var(--soft)}.ways ul{width:100%;margin-top:auto}.ways li{padding:12px 0;border-top:1px solid var(--line)}
+.price{font-size:clamp(44px,5vw,76px);letter-spacing:-.045em;line-height:1}.price small{font-size:18px;letter-spacing:0;color:var(--soft)}
+
+.end{margin-top:clamp(88px,12vw,184px);background:var(--night);color:#fff;padding:0 var(--gut) 40px;text-align:center}
+.end video{width:min(1000px,100%);margin:0 auto;aspect-ratio:16/9;object-fit:cover}
+.end h2{font-size:clamp(36px,5.4vw,80px);margin-bottom:32px}.end .acts{justify-content:center}
+.end footer{margin-top:88px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;color:#a4a7ae;font-size:15px}
+
+@media(max-width:900px){nav div{display:none}nav .btn{margin-left:auto}.hero,.head,.ways,.pair{grid-template-columns:minmax(0,1fr)}.demo{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.tile{min-height:500px}}
+@media(max-width:680px){.demo{grid-template-columns:minmax(0,1fr)}.tabs{align-self:stretch}.tabs button{flex:1;padding:0 6px;font-size:15px}.index a{grid-template-columns:1fr;gap:2px}.work{height:600px}.red>img{height:68%;right:auto;left:50%;translate:-50%}.stage:not([data-d=cecis]) .demo{grid-template-columns:minmax(0,1fr);align-items:start}.card,.stage:not([data-d=cecis]) .card{padding:18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="glass" aria-label="Principal"><a href="#"><img src="img/logo-ag-claro.svg" alt="AG Custom" width="48" height="24"></a><div><a href="#projetos">Projetos</a><a href="#servicos">Serviços</a><a href="#contato">Contato</a></div><a class="btn" href="#contato">WhatsApp</a></nav>
+
+<header class="hero">
+  <h1>Sistemas feitos para a rotina do seu negócio.</h1>
+  <div><p>Pedidos, agenda, estoque, financeiro. Desenhamos e programamos do zero, e você fala direto com quem desenvolve.</p>
+  <div class="acts"><a class="btn" href="#contato">Começar um projeto</a><a class="link" href="#projetos">Ver projetos</a></div></div>
+</header>
+
+<div class="stage" data-d="cecis" id="stage">
+  <img src="img/cecis.webp" alt="">
+  <div class="tabs glass" role="tablist" aria-label="Demonstrações"><button role="tab" id="t-cecis">Pedidos</button><button role="tab" id="t-agro">Financeiro</button><button role="tab" id="t-clinical">Agenda</button><i></i></div>
+  <div class="demo" id="demo" role="tabpanel" aria-live="polite"></div>
+</div>
+<p class="foot">Pode clicar. É uma demonstração com dados fictícios.</p>
+
+<section id="projetos">
+  <div class="head"><h2>Trabalho que já está na rua.</h2><p>Sistemas, plataformas e sites que fazem parte da rotina dos nossos clientes.</p></div>
+  <a class="work red" href="#projetos"><img src="img/cecis-camadas.webp" alt="Hambúrguer de frango da Ceci's com as camadas separadas no ar"><div class="cap glass"><small>Sistema de pedidos</small><h3>Ceci's Chicken</h3><p>Cardápio com produtos em 3D, checkout, fidelidade e painel da loja, com aviso de entrega pelo WhatsApp.</p><span class="link">Ver o projeto</span></div></a>
+  <a class="work" href="#projetos"><img src="img/topcar.webp" alt="Fachada de concessionária com dois carros ao pôr do sol" style="object-position:78% 50%"><div class="cap glass"><small>Catálogo e gestão de estoque</small><h3>TopCar</h3><p>Estoque público com filtros, página por veículo e painel da equipe para cadastro, fotos e baixa.</p><span class="link">Ver o projeto</span></div></a>
+  <div class="pair">
+    <a class="tile" href="#projetos" style="background:#143321"><div><h3>AgroPulse</h3><p>Gestão agrícola integrada, do campo à decisão.</p></div><img src="img/agropulse.webp" alt="Tela do AgroPulse"></a>
+    <a class="tile" href="#projetos" style="background:#087a55"><div><h3>AG Clinical</h3><p>Agenda, prontuário e financeiro da clínica em um só lugar.</p></div><img src="img/ag-clinical.webp" alt="Tela do AG Clinical"></a>
+  </div>
+  <div class="index">
+    <a href="#projetos"><b>VAE Mobility</b><span>Catálogo de motos e triciclos elétricos</span><span>2026</span></a>
+    <a href="#projetos"><b>Alexandre Baiocco</b><span>Site de gestão de tráfego</span><span>2026</span></a>
+    <a href="#projetos"><b>Psicóloga Amanda Rudio</b><span>Site de psicoterapia online, com blog</span><span>2025</span></a>
+  </div>
+</section>
+
+<section id="servicos">
+  <div class="head"><h2>Do que você precisa agora?</h2><p>Sistemas e aplicativos têm proposta conforme o escopo. Sites têm preço fechado.</p></div>
+  <div class="ways">
+    <div><h3>Um sistema ou aplicativo</h3><p>Para quem já passou do limite da planilha e do caderno. Começamos por uma conversa sobre como o trabalho acontece hoje.</p><a class="btn" href="#contato">Conversar sobre um sistema</a><ul><li>Regras do seu negócio</li><li>Indicadores e relatórios</li><li>Integração com o que você já usa</li><li>Manutenção e novas funcionalidades</li></ul></div>
+    <div><h3>Um site</h3><p class="price" style="color:var(--ink)">R$ 150<small> por mês</small></p><p>Sem custo de criação, com hospedagem e manutenção inclusas.</p><a class="link" href="#servicos">Conhecer o Site Essencial</a></div>
+  </div>
+</section>
+
+<div class="end" id="contato">
+  <video id="logo" src="img/logo.webm" muted playsinline preload="auto" aria-label="Animação da logo AG Custom"></video>
+  <h2>Conte o que você precisa resolver.</h2>
+  <div class="acts"><a class="btn light" href="#contato">Chamar no WhatsApp</a><a class="link" href="#contato">Enviar por formulário</a></div>
+  <footer><span>AG Custom, Vitória, ES</span><span>(27) 99725-5016</span><span>@ag.custonn</span></footer>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s),brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const stage=$('#stage'),demo=$('#demo'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const menu=[['Burger de frango','burger',29.9],['Caixa de tiras','tiras',34.9],['Batata','batata',14.9]];
+const fases=['Novo','Em preparo','Saiu para entrega','Entregue'],prox=['Aceitar','Despachar','Entregar'];
+const s={tab:'cecis',qty:[1,0,1],mine:null,fresh:0,
+ orders:[{id:127,n:'Marina',t:64.8,f:1},{id:126,n:'Rafael',t:34.9,f:2}],
+ bank:[['Venda de café, 40 sacas',52400,0],['Compra de adubo',-8750,0],['Frete',-1320,1],['Diesel',-2980,0]],
+ slots:[['08:00','Paula'],['09:00',''],['10:00',''],['11:00','Jonas'],['14:00',''],['15:00','']]};
+const views={
+ cecis(){const tot=s.qty.reduce((a,q,i)=>a+q*menu[i][2],0),o=s.mine;
+  const left=o?`<h3>Pedido ${o.id}</h3><small>${brl(o.t)}</small><div class="steps">${[1,2,3].map(i=>`<i class="${o.f>=i?'on':''}"></i>`).join('')}</div><p class="big" style="font-size:30px">${o.f?fases[o.f]:'Aguardando a loja'}</p><p class="hint" style="margin-top:8px">${o.f<3?'Agora atualize o pedido no painel da loja.':'Pedido concluído.'}</p><button class="btn full" data-a="again">Fazer outro pedido</button>`
+  :`<h3>O cliente pede</h3>${menu.map((m,i)=>`<div class="row"><img src="img/${m[1]}.webp" alt=""><span>${m[0]}<small>${brl(m[2])}</small></span><div class="qty"><button data-a="q" data-i="${i}" data-v="-1" aria-label="Menos ${m[0]}">−</button><b>${s.qty[i]}</b><button data-a="q" data-i="${i}" data-v="1" aria-label="Mais ${m[0]}">+</button></div></div>`).join('')}<button class="btn full" data-a="order" ${tot?'':'disabled'}>Pedir ${brl(tot)}</button>`;
+  return card(left)+card(`<h3>A loja recebe</h3><small>Painel de pedidos</small><div class="list">${s.orders.slice(0,4).map(o=>`<div class="row ${o.id===s.fresh?'new':''}"><span>${o.id}, ${o.n}<small>${fases[o.f]}</small></span><b>${brl(o.t)}</b>${o.f<3?`<button class="act" data-a="next" data-i="${o.id}">${prox[o.f]}</button>`:'<span class="ok" style="flex:none">Concluído</span>'}</div>`).join('')}</div>`)},
+ agro(){const left=s.bank.filter(b=>!b[2]).length,v=s.bank.filter(b=>b[2]).reduce((a,b)=>a+b[1],18600);
+  return card(`<h3>Saldo conferido</h3><p class="big" style="margin-top:14px">${brl(v)}</p><p class="hint" style="margin-top:10px">${left?`${left} ${left>1?'lançamentos esperam':'lançamento espera'} conferência.`:'Tudo conferido com o banco.'}</p>${left?'':'<button class="btn full" data-a="undo">Recomeçar</button>'}`)
+  +card(`<h3>Conciliação bancária</h3><small>Extrato do banco e lançamentos da fazenda</small><div class="list">${s.bank.map((b,i)=>`<div class="row"><span>${b[0]}<small>${brl(b[1])}</small></span>${b[2]?'<span class="ok" style="flex:none">Conferido</span>':`<button class="act" data-a="bank" data-i="${i}">Conciliar</button>`}</div>`).join('')}</div>`)},
+ clinical(){const on=s.slots.filter(x=>x[1]);
+  return card(`<h3>Horários de hoje</h3><small>Escolha um horário livre</small><div class="slots">${s.slots.map((x,i)=>`<button data-a="slot" data-i="${i}" ${x[1]?'disabled':''}>${x[0]}</button>`).join('')}</div>`)
+  +card(`<h3>Dia da clínica</h3><p class="big" style="margin:10px 0 2px">${brl(on.length*180)}</p><small>previstos em ${on.length} consultas</small><div class="list">${on.map(x=>`<div class="row ${x[0]===s.fresh?'new':''}"><b>${x[0]}</b><span>${x[1]}</span><small>${brl(180)}</small></div>`).join('')}</div>`)}
+};
+const card=h=>`<div class="card glass">${h}</div>`;
+const draw=()=>{demo.innerHTML=views[s.tab]();s.fresh=0};
+const bar=()=>{const b=$('#t-'+s.tab),i=$('.tabs i');i.style.left=b.offsetLeft+18+'px';i.style.width=b.offsetWidth-36+'px'};
+const tab=t=>{s.tab=t;stage.dataset.d=t;document.querySelectorAll('[role=tab]').forEach(b=>{const on=b.id==='t-'+t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});bar();draw()};
+const names=['Você'],extra=['Lia','Caio','Bruna','Otávio'];
+const acts={
+ q(d){s.qty[d.i]=Math.max(0,Math.min(9,s.qty[d.i]+ +d.v))},
+ order(){const t=s.qty.reduce((a,q,i)=>a+q*menu[i][2],0);s.mine={id:s.orders[0].id+1,n:names[0],t,f:0};s.orders.unshift(s.mine);s.fresh=s.mine.id},
+ next(d){s.orders.find(o=>o.id==d.i).f++},again(){s.mine=null},
+ bank(d){s.bank[d.i][2]=1},undo(){s.bank.forEach((b,i)=>b[2]=i===2?1:0)},
+ slot(d){s.slots[d.i][1]=extra[s.slots.filter(x=>x[1]).length-2]||'Paciente';s.fresh=s.slots[d.i][0]}
+};
+demo.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const{a,i,v}=b.dataset;acts[a](b.dataset);draw();
+ const same=demo.querySelector(`[data-a="${a}"]${i?`[data-i="${i}"]`:''}${v?`[data-v="${v}"]`:''}:not([disabled])`)||demo.querySelector('button:not([disabled])');same?.focus({preventScroll:true})});
+const order=['cecis','agro','clinical'];
+order.forEach((t,n)=>{const b=$('#t-'+t);b.onclick=()=>tab(t);b.onkeydown=e=>{const k={ArrowRight:1,ArrowLeft:2}[e.key];if(k){const x=order[(n+k)%3];tab(x);$('#t-'+x).focus()}}});
+tab('cecis');new ResizeObserver(bar).observe(stage);document.fonts?.ready.then(bar);
+const vid=$('#logo');
+if(calm)vid.addEventListener('loadedmetadata',()=>vid.currentTime=vid.duration-.1);
+else new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){vid.currentTime=0;vid.play().catch(()=>{})}}),{threshold:.5}).observe(vid);
+}
+</script>
+</body>
+</html>

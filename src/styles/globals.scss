@@ -33,6 +33,15 @@ body {
   overflow-x: clip;
 }
 
+// Tema claro (SiteTheme): o wrapper cobre a luz ambiente; aqui acertamos o que fica fora dele
+html:has([data-theme="light"]) {
+  color-scheme: light;
+}
+
+body:has(> [data-theme="light"]) {
+  background: #ffffff;
+}
+
 main {
   flex: 1;
 }
@@ -217,3 +226,15 @@ ol {
   }
 }
 
+// Barra de rolagem de vidro do site (components/ui/GlassScrollbar): a do sistema some só com mouse e JS.
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .js:has([data-theme="light"]) {
+    scrollbar-width: none;
+  }
+}
+
+// Cursor de vidro do site (components/ui/GlassCursor): só com ele na tela o do sistema some.
+html[data-glass-cursor="on"],
+html[data-glass-cursor="on"] * {
+  cursor: none !important;
+}

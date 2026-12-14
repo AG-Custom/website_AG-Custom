@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Container, Section, SectionHeader } from "@/components/ui/Layout";
 import { FaqList } from "@/components/sections/Faq";
-import { projects } from "@/content/projects";
+import { projects as allProjects } from "@/content/projects";
 import { stats } from "@/content/site";
 import { oferta, formatPrice } from "@/content/oferta";
 import { SegmentPicker } from "./SegmentPicker";
@@ -156,6 +156,7 @@ export function OfferComparison() {
 
 /** 07 · Portfólio real em marquee. Sem link para fora: o objetivo é mostrar qualidade. */
 export function OfferShowcase() {
+  const projects = allProjects.filter((p) => !p.hideInOffer);
   const items = [...projects, ...projects];
   return (
     <Section id="portfolio" labelledBy="portfolio-title" className={styles.showcase}>

@@ -1,0 +1,10 @@
+// O body resolve fonte e cor no tema escuro; o wrapper redefine com os tokens claros.
+.theme {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  line-height: var(--leading-body);
+}

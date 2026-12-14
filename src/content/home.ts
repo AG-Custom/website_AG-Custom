@@ -1,95 +1,34 @@
 // Conteúdo das seções institucionais (Home, Sobre, FAQ).
 
-export const services = [
-  {
-    icon: "sites",
-    title: "Sites",
-    description:
-      "Sites institucionais, landing pages e catálogos rápidos, responsivos e com a identidade do seu negócio.",
-    items: ["Design sob medida", "Pronto para celular", "Otimizado para o Google"],
+// Os dois caminhos da seção Serviços. O preço do site vem de content/oferta.ts.
+export const servicePaths = {
+  system: {
+    title: "Um sistema ou aplicativo",
+    text: "Para quem já passou do limite da planilha e do caderno. Começamos por uma conversa sobre como o trabalho acontece hoje.",
+    items: [
+      "Regras do seu negócio",
+      "Indicadores e relatórios",
+      "Integração com o que você já usa",
+      "Correções e novas funcionalidades depois da entrega",
+    ],
   },
-  {
-    icon: "apps",
-    title: "Aplicativos",
-    description:
-      "Aplicativos e web apps pensados para a rotina de quem usa, do protótipo à publicação.",
-    items: ["Protótipo navegável", "Experiência mobile-first", "Integração com seus sistemas"],
+  website: {
+    title: "Um site",
+    text: "Sem custo de criação. Você paga a mensalidade, e nós cuidamos do resto.",
+    items: ["Feito com a identidade da sua marca", "Pronto para celular", "Hospedagem e manutenção inclusas"],
   },
-  {
-    icon: "sistemas",
-    title: "Sistemas web",
-    description:
-      "Sistemas de gestão e plataformas SaaS que automatizam processos e organizam a operação.",
-    items: ["Regras do seu negócio", "Indicadores e relatórios", "Escalável desde o início"],
-  },
-  {
-    icon: "manutencao",
-    title: "Manutenção e evolução",
-    description:
-      "Seu projeto não para na entrega: corrigimos bugs, fazemos ajustes e implementamos novas funcionalidades.",
-    items: ["Correção de bugs", "Novas funcionalidades", "Atualizações contínuas"],
-  },
-  {
-    icon: "hospedagem",
-    title: "Hospedagem",
-    description:
-      "Cuidamos de colocar e manter seu projeto no ar, com domínio, segurança e desempenho.",
-    items: ["Publicação e domínio", "Certificado de segurança", "Monitoramento"],
-  },
-] as const;
-
-export const differentials = [
-  {
-    icon: "conversa",
-    title: "Fale direto com quem desenvolve",
-    description:
-      "Sem intermediários: suas dúvidas e pedidos vão direto para os desenvolvedores do seu projeto.",
-  },
-  {
-    icon: "rapidez",
-    title: "Site no ar em até 24h",
-    description:
-      "Para sites, o prazo é curto de verdade. Sistemas e aplicativos têm prazo definido no escopo.",
-  },
-  {
-    icon: "identidade",
-    title: "Sob medida e com identidade",
-    description:
-      "Cada solução é construída a partir da sua necessidade e da identidade da sua marca.",
-  },
-  {
-    icon: "parceria",
-    title: "Parceria depois da entrega",
-    description:
-      "Manutenção, correções e novas funcionalidades para o projeto crescer junto com o seu negócio.",
-  },
-] as const;
+} as const;
 
 export const process = [
-  {
-    title: "Conversa",
-    description:
-      "Você conta a ideia ou a necessidade pelo WhatsApp ou pelo formulário. Entendemos o negócio antes de falar de tecnologia.",
-  },
-  {
-    title: "Proposta",
-    description:
-      "Definimos escopo, prazo e valor. Sites têm preço fechado; sistemas e aplicativos são orçados conforme o escopo.",
-  },
-  {
-    title: "Desenvolvimento",
-    description:
-      "Design e código feitos sob medida. Você acompanha e tira dúvidas direto com quem está desenvolvendo.",
-  },
-  {
-    title: "Entrega e evolução",
-    description:
-      "Publicamos o projeto e seguimos juntos com manutenção, correções e novas funcionalidades.",
-  },
+  { title: "Conversa", description: "Você conta o que precisa. A gente entende o negócio antes de falar de tecnologia." },
+  { title: "Proposta", description: "Escopo, prazo e valor no papel, antes de começar." },
+  { title: "Desenvolvimento", description: "Você vê a tela nascer e fala direto com quem está programando." },
+  { title: "Entrega e evolução", description: "Vai para o ar e continua crescendo, com manutenção e novas funções." },
 ] as const;
 
 export const about = {
-  title: "Dois profissionais de TI, um propósito: tecnologia sob medida.",
+  title: "Dois profissionais de TI, um\u00a0propósito: tecnologia sob medida.",
+  lead: "Fundada em 2025 por dois colegas da área de Tecnologia da Informação.",
   paragraphs: [
     "Fundada em 2025 por dois colegas da área de Tecnologia da Informação, a AG Custom nasceu com o propósito de oferecer soluções digitais sob medida, como websites, aplicativos e sistemas personalizados.",
     "Nosso foco é entregar produtos de alta qualidade, combinando uma excelente experiência do usuário, escalabilidade e desempenho de alto nível. Acreditamos que a tecnologia deve ser acessível, eficiente e adaptada às necessidades de cada cliente.",
@@ -144,6 +83,6 @@ export const faq = [
   {
     question: "Atendem empresas de qualquer segmento?",
     answer:
-      "Sim. Já desenvolvemos para agronegócio, saúde, mobilidade, marketing e profissionais liberais. Se é digital, podemos construir.",
+      "Sim. Já desenvolvemos para agronegócio, saúde, alimentação, veículos, marketing e profissionais liberais. Se é digital, podemos construir.",
   },
 ] as const;

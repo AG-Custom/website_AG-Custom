@@ -7,6 +7,7 @@
 
 .frame {
   container-type: inline-size;
+  isolation: isolate; // camadas internas (selo, botão de WhatsApp) não vazam para cima de outros mockups
 }
 
 .site {

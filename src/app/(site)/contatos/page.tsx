@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Container, SectionHeader } from "@/components/ui/Layout";
-import { ArrowUpRight, Github, Instagram, Mail, MapPin, WhatsApp } from "@/components/ui/Icons";
+import { Container } from "@/components/ui/Layout";
+import { SectionHead } from "@/components/ui/SectionHead";
 import { site } from "@/content/site";
 import { ContactForm } from "./ContactForm";
 import pageStyles from "../pages.module.scss";
@@ -14,76 +14,49 @@ export const metadata: Metadata = {
 };
 
 const channels = [
-  {
-    label: "WhatsApp",
-    value: site.whatsapp.display,
-    href: site.whatsapp.href,
-    icon: <WhatsApp size={20} />,
-    external: true,
-    primary: true,
-  },
-  { label: "E-mail", value: site.email, href: `mailto:${site.email}`, icon: <Mail size={20} /> },
+  { label: "WhatsApp", value: site.whatsapp.display, href: site.whatsapp.href, external: true },
+  { label: "E-mail", value: site.email, href: `mailto:${site.email}` },
   {
     label: "Instagram",
     value: site.social.instagram.handle,
     href: site.social.instagram.href,
-    icon: <Instagram size={20} />,
     external: true,
   },
-  {
-    label: "GitHub",
-    value: site.social.github.handle,
-    href: site.social.github.href,
-    icon: <Github size={20} />,
-    external: true,
-  },
+  { label: "GitHub", value: site.social.github.handle, href: site.social.github.href, external: true },
 ];
 
 export default function ContatosPage() {
   return (
-    <div className={pageStyles.pageTop}>
+    <div className={`${pageStyles.pageTop} ${styles.page}`}>
       <Container>
-        <SectionHeader
+        <SectionHead
           as="h1"
-          index="01"
-          eyebrow="Contato"
-          title={
-            <>
-              Vamos conversar sobre o seu <span className="accent">projeto</span>.
-            </>
-          }
-          lead="Conte sua ideia ou necessidade. Você fala direto com quem vai desenvolver, sem intermediários."
+          title="Vamos conversar sobre o seu projeto."
+          lead="Conte sua ideia ou necessidade. Quem responde é quem vai desenvolver."
         />
 
         <div className={styles.grid}>
-          <aside className={styles.channels} aria-label="Canais de contato">
-            <ul>
-              {channels.map((c, i) => (
-                <li key={c.label} data-reveal data-reveal-delay={i * 60}>
-                  <a
-                    href={c.href}
-                    className={c.primary ? `${styles.channel} ${styles.primary}` : styles.channel}
-                    data-sheen
-                    {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  >
-                    <span className={styles.channelIcon}>{c.icon}</span>
-                    <span className={styles.channelText}>
-                      <span className={styles.channelLabel}>{c.label}</span>
-                      <span className={styles.channelValue}>{c.value}</span>
-                    </span>
-                    <ArrowUpRight size={18} className={styles.channelArrow} />
+          <aside aria-label="Canais de contato">
+            <ul className={styles.channels}>
+              {channels.map((c) => (
+                <li key={c.label}>
+                  <a href={c.href} {...(c.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                    <span>{c.label}</span>
+                    <strong>{c.value}</strong>
                   </a>
                 </li>
               ))}
             </ul>
             <p className={styles.location}>
-              <MapPin size={16} /> {site.city}, {site.state} · atendemos todo o Brasil
+              {site.city}, {site.state}. Atendemos todo o Brasil.
             </p>
           </aside>
 
-          <div className={styles.formCard} data-reveal data-reveal-delay="120">
+          <div className={styles.formCard}>
             <h2 className={styles.formTitle}>Envie uma mensagem</h2>
-            <p className={styles.formText}>Respondemos o mais rápido possível pelo e-mail ou telefone informado.</p>
+            <p className={styles.formText}>
+              Respondemos o mais rápido possível pelo e-mail ou telefone informado.
+            </p>
             <ContactForm />
           </div>
         </div>

@@ -8,9 +8,7 @@
 }
 
 .h {
-  @include label;
-  color: var(--color-accent-hover);
-  font-weight: 400;
+  font-size: 1.375rem;
 }
 
 .note {
@@ -44,17 +42,14 @@
   margin-bottom: var(--space-2);
 }
 
-// palco com luz atrás, para o vidro ter o que refratar
+// palco com foto atrás, para o vidro ter o que refletir
 .glassStage {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: var(--space-4);
   padding: var(--space-12) var(--space-6);
   border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 20% 30%, rgb(139 92 246 / 0.55), transparent 40%),
-    radial-gradient(circle at 80% 70%, rgb(41 51 155 / 0.8), transparent 45%),
-    var(--color-bg-deep);
+  background: url("/demo/cecis-mesa.webp") 70% 50% / cover;
 
   > * {
     display: grid;
@@ -73,11 +68,6 @@
 
 .glassStrong {
   @include glass(strong);
-}
-
-.glassInteractive {
-  @include glass(base, $sheen: true);
-  @include glass-lift;
 }
 
 .typeList {

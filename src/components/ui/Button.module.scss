@@ -157,3 +157,51 @@
     }
   }
 }
+
+// ---------- Tema claro (site institucional) ----------
+// Pílulas sólidas: tinta na ação principal, contorno na secundária. Fica no fim do
+// arquivo para vencer as regras de vidro acima, que têm a mesma especificidade.
+:global([data-theme="light"]) {
+  .button::after {
+    display: none;
+  }
+
+  .md {
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  .primary {
+    color: var(--btn-ink, var(--white));
+    background: var(--btn-bg, var(--color-text));
+    box-shadow: none;
+
+    @include hover {
+      background: var(--btn-bg-hover, var(--color-accent));
+      box-shadow: none;
+    }
+  }
+
+  .secondary {
+    color: inherit;
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+
+    &::before {
+      display: none;
+    }
+
+    @include hover {
+      box-shadow: inset 0 0 0 2.5px currentColor;
+    }
+  }
+
+  .ghost {
+    color: inherit;
+
+    .label {
+      background-size: 100% 1px;
+    }
+  }
+}
